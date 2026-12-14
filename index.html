@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dave Ramsey vs Robert Kiyosaki – Who Should You Listen To?</title>
+  <style>
+    :root {
+      --bg-abyss: #020714;
+      --bg-navy: #06142e;
+      --bg-card: rgba(10, 26, 56, 0.74);
+      --bg-card-hover: rgba(14, 35, 74, 0.9);
+      --border-subtle: rgba(96, 165, 250, 0.16);
+      --border-bright: rgba(56, 189, 248, 0.45);
+      --text-primary: #ecf3ff;
+      --text-body: #cce0fa;
+      --text-muted: #8aa5ce;
+      --accent-sky: #38bdf8;
+      --accent-blue: #60a5fa;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --shadow-glow: 0 22px 60px rgba(1, 8, 24, 0.68), 0 0 42px rgba(56, 189, 248, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --body-size: 1.0625rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-abyss);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      min-height: 100vh;
+      line-height: 1.72;
+      background:
+        radial-gradient(ellipse 80% 50% at 14% -8%, rgba(37, 99, 235, 0.3), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 88% 10%, rgba(14, 165, 233, 0.2), transparent 60%),
+        radial-gradient(ellipse 75% 50% at 50% 100%, rgba(30, 58, 138, 0.36), transparent 70%),
+        linear-gradient(165deg, #020614 0%, #06142e 38%, #0a1f45 72%, #030a1c 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(15, 34, 68, 0.72);
+      z-index: 100;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #38bdf8, #818cf8);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+      transition: width 0.08s linear;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 3px;
+      z-index: 90;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(4, 12, 30, 0.8);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #3b82f6);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+      flex-shrink: 0;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      background: rgba(8, 22, 50, 0.88);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 0.42rem 0.95rem;
+      font-size: 0.85rem;
+      width: 220px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, width 0.25s;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-sky);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+      width: 255px;
+    }
+
+    .btn-pill {
+      background: rgba(14, 36, 76, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-body);
+      border-radius: 999px;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-pill:hover,
+    .btn-pill.active {
+      border-color: var(--border-bright);
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.48), rgba(14, 165, 233, 0.34));
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 2rem;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 2.65rem 2.4rem;
+      background: linear-gradient(135deg, rgba(16, 44, 94, 0.88) 0%, rgba(7, 21, 48, 0.94) 58%, rgba(12, 34, 74, 0.86) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.26);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 86% 16%, rgba(56, 189, 248, 0.22), transparent 46%);
+      pointer-events: none;
+    }
+
+    .meta-row {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(37, 99, 235, 0.28);
+      border: 1px solid rgba(96, 165, 250, 0.36);
+      color: #bfe0ff;
+    }
+
+    .badge-muted {
+      background: rgba(15, 34, 68, 0.68);
+      border-color: var(--border-subtle);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      position: relative;
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 15%, #b8dcff 65%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      position: relative;
+      max-width: 72ch;
+      color: var(--text-body);
+      font-size: 1.07rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .versus-banner {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .guru-card {
+      padding: 1.25rem 1.35rem;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(7, 20, 46, 0.88), rgba(13, 36, 78, 0.66));
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .guru-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-bright);
+    }
+
+    .guru-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-sky);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .guru-kicker.alt {
+      color: var(--accent-indigo);
+    }
+
+    .guru-name {
+      margin-top: 0.28rem;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .guru-summary {
+      margin-top: 0.35rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .workspace.focus-mode {
+      grid-template-columns: minmax(0, 840px);
+      justify-content: center;
+    }
+
+    .workspace.focus-mode .sidebar {
+      display: none;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      padding: 1.35rem;
+      border-radius: 20px;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sidebar-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-sky);
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.26rem;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.44rem 0.68rem;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.35;
+      border-left: 2px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .toc-link:hover {
+      color: var(--text-primary);
+      background: rgba(37, 99, 235, 0.18);
+    }
+
+    .toc-link.active {
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.34), rgba(56, 189, 248, 0.1));
+      border-left-color: var(--accent-sky);
+      font-weight: 600;
+    }
+
+    .toc-time {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      opacity: 0.75;
+      flex-shrink: 0;
+    }
+
+    .sidebar-source {
+      margin-top: 1.2rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .sidebar-source a {
+      color: var(--accent-sky);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .sidebar-source a:hover {
+      text-decoration: underline;
+    }
+
+    /* Filter Chips */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .filter-chip {
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(8, 22, 48, 0.82);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-chip:hover {
+      color: #ffffff;
+      border-color: var(--border-bright);
+    }
+
+    .filter-chip.active {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      border-color: rgba(125, 211, 252, 0.52);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Content Column */
+    .article-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .section-card {
+      border-radius: 20px;
+      padding: 1.95rem 2.1rem;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 35px rgba(2, 8, 24, 0.44);
+      transition: border-color 0.2s ease, background 0.2s ease;
+      scroll-margin-top: 84px;
+    }
+
+    .section-card:hover {
+      border-color: rgba(96, 165, 250, 0.34);
+      background: var(--bg-card-hover);
+    }
+
+    .section-card.hidden {
+      display: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(103, 169, 255, 0.14);
+    }
+
+    .section-heading-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 1.32rem;
+      font-weight: 750;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .perspective-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.58rem;
+      border-radius: 999px;
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      background: rgba(37, 99, 235, 0.2);
+      color: #bae6fd;
+    }
+
+    .perspective-tag.kiyosaki {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: rgba(129, 140, 248, 0.36);
+      color: #c7d2fe;
+    }
+
+    .perspective-tag.both {
+      background: rgba(14, 165, 233, 0.18);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--accent-sky);
+    }
+
+    .timestamp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.26rem 0.68rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--accent-sky);
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .timestamp-pill:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .point-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      max-width: 72ch;
+    }
+
+    .point-list li {
+      position: relative;
+      padding-left: 1.35rem;
+      font-size: var(--body-size);
+      color: var(--text-body);
+    }
+
+    .point-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.68em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-sky), var(--accent-blue));
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
+    }
+
+    .point-list strong {
+      color: #ffffff;
+      font-weight: 650;
+    }
+
+    .inline-ts {
+      display: inline-block;
+      margin-left: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-blue);
+      text-decoration: none;
+      padding: 0.05rem 0.44rem;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      vertical-align: baseline;
+      transition: all 0.16s ease;
+    }
+
+    .inline-ts:hover {
+      background: rgba(56, 189, 248, 0.26);
+      color: #ffffff;
+    }
+
+    /* Comparison Table & Diagnostic Tool */
+    .table-wrap {
+      margin-top: 1.25rem;
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(5, 16, 38, 0.75);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(96, 165, 250, 0.12);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-sky);
+      background: rgba(12, 32, 68, 0.78);
+    }
+
+    td {
+      color: var(--text-body);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tool-panel {
+      margin-top: 1.35rem;
+      padding: 1.35rem;
+      border-radius: 16px;
+      background: linear-gradient(155deg, rgba(6, 19, 44, 0.92), rgba(12, 34, 74, 0.76));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .tool-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent-sky);
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .stage-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .stage-btn {
+      text-align: left;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(8, 22, 48, 0.85);
+      color: var(--text-body);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .stage-btn strong {
+      display: block;
+      color: #ffffff;
+      font-size: 0.94rem;
+      margin-bottom: 0.22rem;
+    }
+
+    .stage-btn span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .stage-btn.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.42), rgba(14, 165, 233, 0.28));
+      border-color: var(--border-bright);
+      box-shadow: 0 8px 22px rgba(14, 165, 233, 0.18);
+    }
+
+    .stage-output {
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      background: rgba(4, 13, 32, 0.86);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      color: var(--text-body);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .stage-output strong {
+      color: #ffffff;
+    }
+
+    .empty-search {
+      display: none;
+      text-align: center;
+      padding: 2.5rem;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-bright);
+      color: var(--text-muted);
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3.5rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent-sky);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 940px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+      .hero-card {
+        padding: 1.8rem 1.35rem;
+      }
+      .section-card {
+        padding: 1.5rem 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>Ramsey vs. Kiyosaki Guide</span>
+      </a>
+      <div class="topbar-controls">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Filter summary (e.g. debt, tax, budget)..."
+          aria-label="Filter document sections"
+        />
+        <button type="button" class="btn-pill" id="fontDownBtn" title="Decrease text size">A-</button>
+        <button type="button" class="btn-pill" id="fontUpBtn" title="Increase text size">A+</button>
+        <button type="button" class="btn-pill" id="focusBtn" title="Toggle distraction-free reading">Focus Mode</button>
+        <a
+          class="btn-pill"
+          href="https://www.youtube.com/watch?v=9_4OVuusVQ0"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Watch Source ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-card">
+      <div class="meta-row">
+        <span class="badge">Business / Finance</span>
+        <span class="badge">TONA</span>
+        <span class="badge badge-muted">Created Oct 9, 2025 · 9 Sections</span>
+      </div>
+      <h1>Dave Ramsey vs Robert Kiyosaki – Who Should You Listen To?</h1>
+      <p class="hero-subtitle">
+        Two bestselling personal-finance philosophies with opposite views on debt, real estate, and wealth building. Who you should follow comes down to where you currently stand in your financial life.
+      </p>
+
+      <div class="versus-banner">
+        <div class="guru-card">
+          <div class="guru-kicker">Playbook A · Debt Elimination</div>
+          <div class="guru-name">Dave Ramsey</div>
+          <div class="guru-summary">
+            Get out of debt and stay debt-free through frugality, budgeting, a $1,000 starter emergency fund (expanding to 3–6 months), cutting up credit cards, and the seven baby steps.
+          </div>
+        </div>
+        <div class="guru-card">
+          <div class="guru-kicker alt">Playbook B · Asset &amp; Tax Leverage</div>
+          <div class="guru-name">Robert Kiyosaki</div>
+          <div class="guru-summary">
+            Eliminate bad debt, use good debt wisely with financial education, buy income-producing assets (especially real estate), avoid tying up unproductive home equity, and leverage IRS tax incentives.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace" id="workspace">
+    <aside class="sidebar" aria-label="Document Outline">
+      <div class="sidebar-title">Contents (9 Sections)</div>
+      <ul class="toc-list" id="tocList">
+        <li><a class="toc-link active" href="#sec-1"><span>1. Introduction</span><span class="toc-time">00:00</span></a></li>
+        <li><a class="toc-link" href="#sec-2"><span>2. Philosophy Overview</span><span class="toc-time">01:30</span></a></li>
+        <li><a class="toc-link" href="#sec-3"><span>3. Ramsey Deep Dive</span><span class="toc-time">02:45</span></a></li>
+        <li><a class="toc-link" href="#sec-4"><span>4. Ramsey Key Basics</span><span class="toc-time">07:02</span></a></li>
+        <li><a class="toc-link" href="#sec-5"><span>5. Kiyosaki Key Basics</span><span class="toc-time">12:19</span></a></li>
+        <li><a class="toc-link" href="#sec-6"><span>6. Limits &amp; Mindset</span><span class="toc-time">13:20</span></a></li>
+        <li><a class="toc-link" href="#sec-7"><span>7. Good Debt &amp; Housing</span><span class="toc-time">18:15</span></a></li>
+        <li><a class="toc-link" href="#sec-8"><span>8. Assets &amp; Tax Code</span><span class="toc-time">22:00</span></a></li>
+        <li><a class="toc-link" href="#sec-9"><span>9. Direct Comparison</span><span class="toc-time">24:07</span></a></li>
+      </ul>
+
+      <div class="sidebar-source">
+        <strong>Source Material</strong><br />
+        Video: <a href="https://www.youtube.com/watch?v=9_4OVuusVQ0" target="_blank" rel="noopener noreferrer">YouTube Walkthrough ↗</a><br />
+        <span>Created Oct 9, 2025</span>
+      </div>
+    </aside>
+
+    <div class="article-column">
+      <div class="filter-bar" role="group" aria-label="Filter by perspective">
+        <button type="button" class="filter-chip active" data-filter="all">All Sections (9)</button>
+        <button type="button" class="filter-chip" data-filter="both">Overview &amp; Comparison</button>
+        <button type="button" class="filter-chip" data-filter="ramsey">Dave Ramsey Focus</button>
+        <button type="button" class="filter-chip" data-filter="kiyosaki">Robert Kiyosaki Focus</button>
+      </div>
+
+      <div class="empty-search" id="emptySearch">
+        No sections matched your filter or search query. Clear your filter to show all 9 sections.
+      </div>
+
+      <!-- 1 -->
+      <article class="section-card" id="sec-1" data-perspective="both">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">01</span>
+            <h2>Introduction: Dave Ramsey vs Robert Kiyosaki</h2>
+            <span class="perspective-tag both">Comparison</span>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=0s" target="_blank" rel="noopener noreferrer">▶ 00:00:00</a>
+        </div>
+        <ul class="point-list">
+          <li>Dave Ramsey advises getting out of debt and staying out of debt, while Robert Kiyosaki suggests getting out of bad debt but using good debt to build wealth <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=4s" target="_blank" rel="noopener noreferrer">00:00:04</a>.</li>
+          <li>Both Dave Ramsey and Robert Kiyosaki have sold millions of dollars worth of personal finance books, despite having opposing views on debt <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=14s" target="_blank" rel="noopener noreferrer">00:00:14</a>.</li>
+          <li>The decision of who to listen to depends on individual financial goals and circumstances <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=20s" target="_blank" rel="noopener noreferrer">00:00:20</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 2 -->
+      <article class="section-card" id="sec-2" data-perspective="both">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">02</span>
+            <h2>Overview of Financial Philosophies</h2>
+            <span class="perspective-tag both">Overview</span>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=90s" target="_blank" rel="noopener noreferrer">▶ 00:01:30</a>
+        </div>
+        <ul class="point-list">
+          <li>Dave Ramsey's financial principles are important for people who are in debt and need to get out of it <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=96s" target="_blank" rel="noopener noreferrer">00:01:36</a>.</li>
+          <li>Robert Kiyosaki's strategy is the opposite of Dave Ramsey's, as he believes in using debt wisely to build wealth <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=149s" target="_blank" rel="noopener noreferrer">00:02:29</a>.</li>
+          <li>The two financial gurus have different approaches to achieving financial success <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=158s" target="_blank" rel="noopener noreferrer">00:02:38</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 3 -->
+      <article class="section-card" id="sec-3" data-perspective="ramsey">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">03</span>
+            <h2>Deep Dive into Dave Ramsey's Principles</h2>
+            <span class="perspective-tag">Dave Ramsey</span>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=165s" target="_blank" rel="noopener noreferrer">▶ 00:02:45</a>
+        </div>
+        <ul class="point-list">
+          <li>Dave Ramsey's principles are geared towards people who are struggling financially and need a straightforward plan to get out of debt <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=188s" target="_blank" rel="noopener noreferrer">00:03:08</a>.</li>
+          <li>He recommends creating a budget and living a frugal life to achieve financial stability <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=336s" target="_blank" rel="noopener noreferrer">00:05:36</a>.</li>
+          <li>Getting on a budget can help individuals understand where their money is going and make necessary adjustments <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=342s" target="_blank" rel="noopener noreferrer">00:05:42</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 4 -->
+      <article class="section-card" id="sec-4" data-perspective="ramsey">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">04</span>
+            <h2>Key Basics from Dave Ramsey</h2>
+            <span class="perspective-tag">Dave Ramsey</span>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=422s" target="_blank" rel="noopener noreferrer">▶ 00:07:02</a>
+        </div>
+        <ul class="point-list">
+          <li>Dave Ramsey teaches people to become millionaires by following the <strong>seven baby steps</strong> and getting out of debt, emphasizing the importance of being frugal <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=450s" target="_blank" rel="noopener noreferrer">00:07:30</a>.</li>
+          <li>He recommends <strong>cutting up credit cards</strong>, as most people lack financial discipline, and suggests that the idea of cutting up credit cards is good advice for those who struggle with debt <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=509s" target="_blank" rel="noopener noreferrer">00:08:29</a>.</li>
+          <li>Dave advises starting an emergency fund by saving <strong>$1,000</strong> (Baby Step One), and later increasing it to cover <strong>three to six months of expenses</strong> <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=544s" target="_blank" rel="noopener noreferrer">00:09:04</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 5 -->
+      <article class="section-card" id="sec-5" data-perspective="kiyosaki">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">05</span>
+            <h2>Key Basics from Robert Kiyosaki</h2>
+            <span class="perspective-tag kiyosaki">Robert Kiyosaki</span>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=739s" target="_blank" rel="noopener noreferrer">▶ 00:12:19</a>
+        </div>
+        <ul class="point-list">
+          <li>Robert Kiyosaki's teachings are different from Dave Ramsey's, with a focus on creating <strong>passive income through real estate</strong> <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=746s" target="_blank" rel="noopener noreferrer">00:12:26</a>.</li>
+          <li>Setting specific goals is important, such as creating passive income through real estate, and being aware of one's own limitations and priorities <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=753s" target="_blank" rel="noopener noreferrer">00:12:33</a>.</li>
+          <li>Robert Kiyosaki's principles can help individuals achieve financial freedom without necessarily following the same path as Dave Ramsey <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=798s" target="_blank" rel="noopener noreferrer">00:13:18</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 6 -->
+      <article class="section-card" id="sec-6" data-perspective="ramsey">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">06</span>
+            <h2>Further Insights into Dave Ramsey’s Financial Strategies</h2>
+            <span class="perspective-tag both">Perspective &amp; Limits</span>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=800s" target="_blank" rel="noopener noreferrer">▶ 00:13:20</a>
+        </div>
+        <ul class="point-list">
+          <li>Dave Ramsey's strategy focuses on living debt-free, which can be <strong>limiting</strong> for some individuals <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=825s" target="_blank" rel="noopener noreferrer">00:13:45</a>.</li>
+          <li><strong>Selective distortion</strong> can occur when people only interpret information that supports their existing beliefs, leading to a closed mind <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=867s" target="_blank" rel="noopener noreferrer">00:14:27</a>.</li>
+          <li>Robert Kiyosaki's teachings offer an alternative perspective, emphasizing the importance of <strong>buying assets and avoiding liabilities</strong> <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=953s" target="_blank" rel="noopener noreferrer">00:15:53</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 7 -->
+      <article class="section-card" id="sec-7" data-perspective="kiyosaki">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">07</span>
+            <h2>Transition to Robert Kiyosaki's Contrasting Views</h2>
+            <span class="perspective-tag kiyosaki">Robert Kiyosaki</span>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=1095s" target="_blank" rel="noopener noreferrer">▶ 00:18:15</a>
+        </div>
+        <ul class="point-list">
+          <li>Kiyosaki recommends using debt wisely, particularly for investments that can generate income, as long as one has <strong>sufficient financial education</strong> <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=1111s" target="_blank" rel="noopener noreferrer">00:18:31</a>.</li>
+          <li>He teaches the importance of learning from mistakes and using them as a guide for future decisions <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=1152s" target="_blank" rel="noopener noreferrer">00:19:12</a>.</li>
+          <li>Kiyosaki also advises against buying a home, instead suggesting that people rent or lease, as having equity tied up in a house can be <strong>unproductive</strong> <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=1277s" target="_blank" rel="noopener noreferrer">00:21:17</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 8 -->
+      <article class="section-card" id="sec-8" data-perspective="kiyosaki">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">08</span>
+            <h2>Introduction to Robert Kiyosaki’s Financial Teachings</h2>
+            <span class="perspective-tag kiyosaki">Robert Kiyosaki</span>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=1320s" target="_blank" rel="noopener noreferrer">▶ 00:22:00</a>
+        </div>
+        <ul class="point-list">
+          <li>Robert Kiyosaki recommends deploying money into something that pays, using the <strong>tax code</strong> to one's advantage, and investing in assets that produce long-term gains <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=1320s" target="_blank" rel="noopener noreferrer">00:22:00</a>.</li>
+          <li>Kiyosaki's teachings focus on taking advantage of <strong>tax breaks and incentives provided by the IRS</strong> for business owners and real estate investors <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=1331s" target="_blank" rel="noopener noreferrer">00:22:11</a>.</li>
+          <li>Robert Kiyosaki's approach to financial teaching is different from Dave Ramsey's, with a focus on wealth-building through investments and tax advantages <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=1337s" target="_blank" rel="noopener noreferrer">00:22:17</a>.</li>
+        </ul>
+      </article>
+
+      <!-- 9 -->
+      <article class="section-card" id="sec-9" data-perspective="both">
+        <div class="section-header">
+          <div class="section-heading-wrap">
+            <span class="step-num">09</span>
+            <h2>Comparison of Dave Ramsey and Robert Kiyosaki</h2>
+            <span class="perspective-tag both">Final Verdict</span>
+          </div>
+          <a class="timestamp-pill" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=1447s" target="_blank" rel="noopener noreferrer">▶ 00:24:07</a>
+        </div>
+        <ul class="point-list">
+          <li>Both Dave Ramsey and Robert Kiyosaki have valid teachings, but they cater to <strong>different groups of people at different stages</strong> in their careers or lives <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=1447s" target="_blank" rel="noopener noreferrer">00:24:07</a>.</li>
+          <li>Dave Ramsey's teachings are suitable for individuals in the <strong>early stages of their careers, with high debt loads</strong>, who need guidance on debt repayment and budgeting <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=1464s" target="_blank" rel="noopener noreferrer">00:24:24</a>.</li>
+          <li>Robert Kiyosaki's teachings are more suitable for individuals who are <strong>debt-free, have a stable income</strong>, and are looking to build wealth through investments and asset diversification <a class="inline-ts" href="https://www.youtube.com/watch?v=9_4OVuusVQ0&t=1547s" target="_blank" rel="noopener noreferrer">00:25:47</a>.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Dave Ramsey</th>
+                <th>Robert Kiyosaki</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>View on Debt</strong></td>
+                <td>Get out of all debt and stay debt-free; cut up credit cards if discipline is lacking.</td>
+                <td>Eliminate bad debt, but use good debt wisely for income-producing investments backed by education.</td>
+              </tr>
+              <tr>
+                <td><strong>Core Playbook</strong></td>
+                <td>Budgeting, frugal living, seven baby steps, $1,000 starter fund → 3–6 months expenses.</td>
+                <td>Buy assets, avoid liabilities, earn passive income via real estate, learn from mistakes.</td>
+              </tr>
+              <tr>
+                <td><strong>Housing &amp; Equity</strong></td>
+                <td>Eliminating debt completely for financial stability.</td>
+                <td>Advises renting/leasing rather than tying unproductive equity up in a personal home.</td>
+              </tr>
+              <tr>
+                <td><strong>Tax Strategy</strong></td>
+                <td>Focuses primarily on household cash flow, frugality, and debt freedom.</td>
+                <td>Uses IRS tax breaks and incentives available to business owners and real estate investors.</td>
+              </tr>
+              <tr>
+                <td><strong>Best Fit Stage</strong></td>
+                <td>Early career, high debt loads, needing clear debt repayment and budgeting structure.</td>
+                <td>Debt-free with stable income, ready to build wealth via investments and diversification.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tool-panel" aria-label="Stage Selector">
+          <div class="tool-title">
+            <span>Which Playbook Fits Your Current Stage?</span>
+            <span class="badge badge-muted">00:24:07 Framework</span>
+          </div>
+          <p class="tool-desc">Select the profile below that best reflects where you are right now based on Section 9 of the document.</p>
+          <div class="stage-buttons">
+            <button type="button" class="stage-btn active" data-stage="debt">
+              <strong>Stage 1: High Debt / Need Stability</strong>
+              <span>Early career, struggling with debt or overspending, need structure and a clear plan.</span>
+            </button>
+            <button type="button" class="stage-btn" data-stage="wealth">
+              <strong>Stage 2: Debt-Free / Stable Income</strong>
+              <span>Bad debt cleared, steady income in place, ready to focus on assets and tax strategy.</span>
+            </button>
+          </div>
+          <div class="stage-output" id="stageOutput"></div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <span>Based directly on <em>"Dave Ramsey vs Robert Kiyosaki – Who Should You Listen To?"</em> (Created Oct 9, 2025)</span>
+    <a href="https://www.youtube.com/watch?v=9_4OVuusVQ0" target="_blank" rel="noopener noreferrer">Original YouTube Video ↗</a>
+  </footer>
+
+  <script>
+    (function () {
+      const progressFill = document.getElementById("progressFill");
+      const searchInput = document.getElementById("searchInput");
+      const cards = Array.from(document.querySelectorAll(".section-card"));
+      const filterChips = Array.from(document.querySelectorAll(".filter-chip"));
+      const emptySearch = document.getElementById("emptySearch");
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const workspace = document.getElementById("workspace");
+      const focusBtn = document.getElementById("focusBtn");
+      const fontUpBtn = document.getElementById("fontUpBtn");
+      const fontDownBtn = document.getElementById("fontDownBtn");
+
+      let activePerspective = "all";
+
+      // Scroll progress
+      function updateProgress() {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        progressFill.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+
+      // Scroll spy
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              tocLinks.forEach((link) => {
+                link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+              });
+            }
+          });
+        },
+        { rootMargin: "-25% 0px -60% 0px", threshold: 0.05 }
+      );
+      cards.forEach((card) => observer.observe(card));
+
+      // Search & perspective filter
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((card) => {
+          const matchesPerspective =
+            activePerspective === "all" || card.dataset.perspective === activePerspective;
+          const matchesQuery = !q || card.textContent.toLowerCase().includes(q);
+          const show = matchesPerspective && matchesQuery;
+          card.classList.toggle("hidden", !show);
+          if (show) visible += 1;
+        });
+        emptySearch.style.display = visible === 0 ? "block" : "none";
+      }
+
+      searchInput.addEventListener("input", applyFilters);
+      filterChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          filterChips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          activePerspective = chip.dataset.filter;
+          applyFilters();
+        });
+      });
+
+      // Focus mode
+      focusBtn.addEventListener("click", () => {
+        const isFocus = workspace.classList.toggle("focus-mode");
+        focusBtn.classList.toggle("active", isFocus);
+        focusBtn.textContent = isFocus ? "Show Outline" : "Focus Mode";
+      });
+
+      // Font size controls
+      let fontSizeRem = 1.0625;
+      function applyFontSize() {
+        document.documentElement.style.setProperty("--body-size", fontSizeRem + "rem");
+      }
+      fontUpBtn.addEventListener("click", () => {
+        fontSizeRem = Math.min(1.3125, +(fontSizeRem + 0.0625).toFixed(4));
+        applyFontSize();
+      });
+      fontDownBtn.addEventListener("click", () => {
+        fontSizeRem = Math.max(0.9375, +(fontSizeRem - 0.0625).toFixed(4));
+        applyFontSize();
+      });
+
+      // Stage selector
+      const stageBtns = Array.from(document.querySelectorAll(".stage-btn"));
+      const stageOutput = document.getElementById("stageOutput");
+
+      const stageCopy = {
+        debt:
+          "<strong>Recommended Focus: Dave Ramsey (00:24:24).</strong> Start with a written budget to see where money is going, live frugally, cut up credit cards if discipline is a struggle, build a $1,000 starter emergency fund (later 3–6 months), and work the seven baby steps out of debt.",
+        wealth:
+          "<strong>Recommended Focus: Robert Kiyosaki (00:25:47).</strong> With bad debt cleared and stable income in place, invest in financial education, focus on acquiring income-producing assets (such as real estate) rather than liabilities, avoid tying up unproductive home equity, and use IRS tax incentives legally available to investors and business owners."
+      };
+
+      function setStage(key) {
+        stageBtns.forEach((b) => b.classList.toggle("active", b.dataset.stage === key));
+        stageOutput.innerHTML = stageCopy[key];
+      }
+
+      stageBtns.forEach((btn) => {
+        btn.addEventListener("click", () => setStage(btn.dataset.stage));
+      });
+      setStage("debt");
+    })();
+  </script>
+</body>
+</html>
